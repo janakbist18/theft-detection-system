@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Monitoring | Theft Detection System{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h1>Camera Monitoring Panel</h1>
+    <p>
+        Blue = Shelf Zone, Yellow = Billing Zone, Orange = Exit Zone.
+        If a tracked person enters shelf and then exit without entering billing zone,
+        system raises automatic alert.
+    </p>
+</div>
+
+<div class="box" style="text-align: center;">
+    <img src="{% url 'camera_feed' %}" alt="Live Camera Feed" class="video-feed">
+
+    <div class="button-group" style="justify-content: center;">
+        <a href="{% url 'capture_image' %}" class="btn btn-blue">Capture Image</a>
+        <a href="{% url 'trigger_alert' %}" class="btn btn-red">Trigger Alert</a>
+        <a href="{% url 'alert_list' %}" class="btn btn-purple">View Alerts</a>
+        <a href="{% url 'billing' %}" class="btn btn-green">Go Billing</a>
+        <a href="{% url 'product_list' %}" class="btn btn-orange">Products</a>
+    </div>
+</div>
+{% endblock %}

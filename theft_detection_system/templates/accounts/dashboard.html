@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Theft Detection System{% endblock %}
+
+{% block content %}
+<div class="box" style="background: linear-gradient(135deg, #1d4ed8, #2563eb); color: white;">
+    <h1>Admin Dashboard</h1>
+    <p style="color: #dbeafe;">
+        Manage theft detection, products, billing, alerts, and monitoring from one place.
+    </p>
+</div>
+
+<div class="grid" style="margin-bottom: 22px;">
+    <div class="card">
+        <h3>Total Products</h3>
+        <p>{{ total_products }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Sales</h3>
+        <p>{{ total_sales }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Alerts</h3>
+        <p>{{ total_alerts }}</p>
+    </div>
+    <div class="card">
+        <h3>Pending Alerts</h3>
+        <p>{{ pending_alerts }}</p>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>Products</h3>
+        <p>View all products, stock, barcode, and product records.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-blue">Open Products</a>
+    </div>
+
+    <div class="card">
+        <h3>Billing</h3>
+        <p>Create bills using barcode and manage sales.</p>
+        <a href="{% url 'billing' %}" class="btn btn-green">Go to Billing</a>
+    </div>
+
+    <div class="card">
+        <h3>Monitoring</h3>
+        <p>Live monitoring with YOLO tracking and automatic alert logic.</p>
+        <a href="{% url 'monitoring' %}" class="btn btn-orange">Open Monitoring</a>
+    </div>
+
+    <div class="card">
+        <h3>Alerts</h3>
+        <p>Review theft alert logs and saved evidence images.</p>
+        <a href="{% url 'alert_list' %}" class="btn btn-purple">View Alerts</a>
+    </div>
+
+    <div class="card">
+        <h3>Admin Panel</h3>
+        <p>Manage records directly from Django admin.</p>
+        <a href="/admin/" class="btn btn-red">Open Admin</a>
+    </div>
+</div>
+{% endblock %}

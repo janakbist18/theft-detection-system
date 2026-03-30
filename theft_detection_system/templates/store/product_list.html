@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Products | Theft Detection System{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h1>Product List</h1>
+    <p>Manage all store products from this page.</p>
+
+    <div class="button-group">
+        <a href="/admin/store/product/add/" class="btn btn-blue">Add Product</a>
+        <a href="{% url 'billing' %}" class="btn btn-green">Go Billing</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Barcode</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.barcode }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ product.created_at }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No products available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

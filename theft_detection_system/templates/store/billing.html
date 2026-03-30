@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Billing | Theft Detection System{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h1>Create Bill</h1>
+    <p>Enter barcode to add products into the bill.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="barcode" placeholder="Enter barcode" required>
+        <button type="submit" class="btn btn-green">Add Product</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Barcode</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.barcode }}</td>
+                <td>{{ item.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.subtotal }}</td>
+                <td>
+                    <a href="{% url 'remove_from_cart' item.product_id %}" class="btn btn-red">Remove</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No items in current bill.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top: 18px; font-size: 20px; font-weight: bold;">
+        Total: Rs. {{ total }}
+    </div>
+
+    <form method="post" action="{% url 'checkout' %}" style="margin-top: 20px;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-blue">Checkout</button>
+    </form>
+</div>
+{% endblock %}
